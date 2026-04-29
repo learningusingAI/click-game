@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Click Challenge</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #c7d2fe, #e0f2fe);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .game {
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      text-align: center;
+      width: 320px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    button {
+      width: 100%;
+      padding: 20px;
+      font-size: 20px;
+      border: none;
+      border-radius: 12px;
+      background: #4f46e5;
+      color: white;
+      cursor: pointer;
+    }
+    button:disabled {
+      background: gray;
+    }
+  </style>
+</head>
+<body>
+
+<div class="game">
+  <h2>Click Challenge</h2>
+  <p>Click as fast as you can in 10 seconds!</p>
+  <button id="btn" onclick="clickMe()">CLICK ME</button>
+  <p>Score: <span id="score">0</span></p>
+  <p>Time: <span id="time">10</span>s</p>
+  <button onclick="resetGame()">Play Again</button>
+</div>
+
+<script>
+  let score = 0;
+  let time = 10;
+  let running = true;
+
+  setInterval(() => {
+    if (running && time > 0) {
+      time--;
+      document.getElementById("time").innerText = time;
+      if (time === 0) {
+        running = false;
+        document.getElementById("btn").disabled = true;
+        alert("Game Over! Score: " + score);
+      }
+    }
+  }, 1000);
+
+  function clickMe() {
+    if (running) {
+      score++;
+      document.getElementById("score").innerText = score;
+    }
+  }
+
+  function resetGame() {
+    score = 0;
+    time = 10;
+    running = true;
+    document.getElementById("score").innerText = score;
+    document.getElementById("time").innerText = time;
+    document.getElementById("btn").disabled = false;
+  }
+</script>
+
+</body>
+</html>
