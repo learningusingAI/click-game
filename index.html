@@ -52,14 +52,46 @@
   let time = 10;
   let running = true;
 
+  // --- Web Audio Setup ---
+  const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+  function playSound(freq, duration = 0.1, type = "sine") {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+
+    osc.type = type;
+    osc.frequency.value = freq;
+
+    gain.gain.setValueAtTime(0.15, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(
+      0.001,
+      audioCtx.currentTime + duration
+    );
+
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+
+    osc.start();
+    osc.stop(audioCtx.currentTime + duration);
+  }
+
+  // --- Timer ---
   setInterval(() => {
     if (running && time > 0) {
       time--;
       document.getElementById("time").innerText = time;
+
+      // Countdown beep (last 3 seconds)
+      if (time <= 3 && time > 0) {
+        playSound(800, 0.08, "square");
+      }
+
+      // Game over
       if (time === 0) {
         running = false;
         document.getElementById("btn").disabled = true;
-        alert("Game Over! Score: " + score);
+        playSound(200, 0.6, "sawtooth");
+        alert("Game Over! Your score: " + score);
       }
     }
   }, 1000);
@@ -68,6 +100,7 @@
     if (running) {
       score++;
       document.getElementById("score").innerText = score;
+      playSound(600, 0.05, "triangle"); // click sound
     }
   }
 
@@ -78,6 +111,7 @@
     document.getElementById("score").innerText = score;
     document.getElementById("time").innerText = time;
     document.getElementById("btn").disabled = false;
+    playSound(400, 0.15, "sine"); // reset sound
   }
 </script>
 
